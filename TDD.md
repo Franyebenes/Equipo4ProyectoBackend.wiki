@@ -1,0 +1,1 @@
+En esta página de la wiki, se explicará como se llevó a cabo la implementación de TDD en el proyecto
