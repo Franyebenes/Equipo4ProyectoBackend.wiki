@@ -72,12 +72,12 @@ A continuación, te proporcionaré el contexto general de una Historia de Usuari
 Tu tarea se divide en dos fases. Debes ejecutar ambas de forma secuencial:
 
 **FASE 1: Análisis de Pruebas (Test Design)**
-Antes de escribir ninguna línea de código, analiza la HdU y los criterios de aceptación. Genera una lista exhaustiva de todos los casos de prueba necesarios. Debes incluir:
+Antes de escribir ninguna línea de código, analiza la HdU y los criterios de aceptación. Genera una lista exhaustiva de todos los casos de prueba necesarios para cubrir las necesidades de la HdU. Debes incluir:
 1. Pruebas de los "Happy Paths" (caminos felices).
 2. Pruebas de casos límite (edge cases) y validaciones de errores.
 3. Pruebas orientadas a la seguridad (ej. control de acceso mediante el patrón RBAC, validación de inputs para evitar inyecciones, o políticas de contraseñas si aplica a la HdU).
 4. Explicación breve de qué componentes deberán ser "mockeados" (ej. repositorios de MongoDB, servicios externos).
-**5. Las pruebas deben de ir orientadas a funcionalidades reales de la aplicación, no a comportamientos triviales de los métodos**
+5. Las pruebas deben de ir orientadas a funcionalidades reales de la aplicación, no a comportamientos triviales de los métodos
 
 **FASE 2: Generación de Código TDD (JUnit)**
 Una vez detallado el análisis, genera el código Java correspondiente a los tests utilizando JUnit 5 y Mockito. 
@@ -108,7 +108,103 @@ Registro en la plataforma: Como visitante, quiero registrarme en el sistema crea
 * > La contraseña se almacena de forma segura y no en texto plano.
 * > Tras registrarse correctamente, el usuario recibe confirmación de que su cuenta ha sido creada.
 
+**MÁS INFORMACIÓN:**
+
+Te paso unos apuntes con información de los formularios con sus campos obligatorios, para tener en cuenta SOLO los que afecten al registro de usuarios, respecto a la foto hemos optado por elección de avatares
+Las variables y nombres de métodos deben de estar en español
+
+Campos de registro cliente (* obligatorios):
+- Nombre*
+- Apellidos*
+- Fecha de nacimiento* -> formato necesario -> check para solo permitir mayores de edad
+- dni* -> no hace falta checkear que sea correcto
+- email* -> único -> comprobar que es un email correcto y existe -> NO EDITABLE A FUTURO
+- teléfono -> comprobar que sean 9 números y sin letra (prefijos no) -> no hace falta check en backend (preguntar LE)
+- Imagen -> o subir foto o elegir avatar (creo que es mejor esta por seguridad), y si no elige se le pone una por defecto
+
+- Contraseña -> indicar cuál es el formato de contraseña
+- Repetir contraseña
+
+- Tipo de usuario (normal, premium)
+Gestión Validaciones
+- Las validaciones deben de ser usables -> que los posibles errores de registro se comuniquen (da igual que salga al completar un campo o todos a la vez al intentar enviar
+
+Campos de registro cliente (* obligatorios):
+* Nombre*
+* Apellidos*
+* Categoría principal -> Luego se podrán añadir más
+* Nombre general
+- DNI/NIF
+- email* -> idem cliente
+- Teléfono
+- Imagen -> mismas opciones cliente, pero imagen por defecto que sea diferente
+
+- Contraseña
+- Repetir contraseña
+
+Dar de alta administradores:
+- Nombre*
+- Apellidos*
+- email*
+- sede a la que se vincula -> campo de adorno a efectos prácticos, pero que tiene que estar 
+- Fecha de incorporación a la compañía* -> puede ser registrada automáticamente por el sistema, y aparecer -> NO EDITABLE
+- Contraseña 
+- Repetir Contraseña
+
+El formulario de alta puede ser el mismo que el de edición
+
+Para el formulario de edición/modificar datos en perfil
+- Cambios de contraseña (incluido admins) solo se pueden hacer desde el menú de recuperar contraseña
+- En vendedor, modificar categoría sprint 2 y el nombre comercial solo si es único
+
+El admin aparece activado por defecto
+
+Alta de productos:
+- Nombre*
+- Categoría* -> La elegimos de entre las disponibles. Posibilidad de que pueda tener varias categorías (para flexeo por nota, no es obligatorio)
+- Stock -> si no metemos, empieza con stock 0
+- Descripción
+
+Hemos decidido dividir los paquetes por capas, esta es la estructura, solo tenemos el código del home implementado::
+
+
+
+    Directorio: C:\Users\Manuel\Documents\GitHub\Equipo4Proyecto\esibuy-backend\src\main\java\com\esibuy\esibuy_backend
+
+
+Mode                 LastWriteTime         Length Name                                                                                                        
+----                 -------------         ------ ----                                                                                                        
+-a----        29/09/2026     12:34            345 EsibuyBackendApplication.java                                                                               
+
+
+    Directorio: C:\Users\Manuel\Documents\GitHub\Equipo4Proyecto\esibuy-backend\src\main\java\com\esibuy\esibuy_backend\controlador
+
+
+Mode                 LastWriteTime         Length Name                                                                                                        
+----                 -------------         ------ ----                                                                                                        
+-a----        30/09/2026     14:14            824 ControladorAuth.java                                                                                        
+-a----        30/09/2026     14:14            793 ControladorHome.java                                                                                        
+
+
+    Directorio: C:\Users\Manuel\Documents\GitHub\Equipo4Proyecto\esibuy-backend\src\main\java\com\esibuy\esibuy_backend\dto
+
+
+Mode                 LastWriteTime         Length Name                                                                                                        
+----                 -------------         ------ ----                                                                                                        
+-a----        30/09/2026     14:14            111 ContactoDTO.java                                                                                            
+-a----        30/09/2026     14:14            249 HomeInfoDTO.java                                                                                            
+
+
+    Directorio: C:\Users\Manuel\Documents\GitHub\Equipo4Proyecto\esibuy-backend\src\main\java\com\esibuy\esibuy_backend\servicio
+
+
+Mode                 LastWriteTime         Length Name                                                                                                        
+----                 -------------         ------ ----                                                                                                        
+-a----        30/09/2026     14:14            844 ServicioHome.java                                                                                          
+
 El script con las colecciones de la BBDD se te ha adjuntado en .txt
+
+
 
 `
 
