@@ -32,9 +32,9 @@ Antes de escribir ninguna línea de código, analiza la HdU y los criterios de a
 Una vez detallado el análisis, genera el código Java correspondiente a los tests utilizando JUnit 5 y Mockito. 
 Reglas estrictas para el código:
 - Sigue el ciclo de TDD: Escribe los tests de forma que fallen inicialmente (esperando que luego yo implemente la lógica de negocio).
-- Usa nombres descriptivos para los métodos de prueba (por ejemplo, el estándar `metodo_estado_resultadoEsperado` o `should_ExpectedBehavior_When_StateUnderTest`).
+- Usa nombres descriptivos para los métodos de prueba (por ejemplo, el estándar 'metodo_estado_resultadoEsperado' o 'should_ExpectedBehavior_When_StateUnderTest').
 - Aplica el patrón "Given-When-Then" (Arrange-Act-Assert) dentro de cada test y sepáralo con comentarios.
-- Minimiza la repetición de código usando `@BeforeEach` donde sea apropiado.
+- Minimiza la repetición de código usando '@BeforeEach' donde sea apropiado.
 - NO generes el código de producción (lógica de negocio). Solo los tests.
 
 **Ten en cuenta también que el código va a ser programado en español.**
@@ -60,7 +60,13 @@ Para el primer Sprint 1 se aplicó en estas 2 Historias de Usuario:
 
 ## HdU 2: Registro seguro en la plataforma
 
-Tras leer la HdU, y comprender sus requisitos, se readaptó el prompt original, y se ejecutó en DeepSeek, activando el modo pensamiento profundo, debido a su alta capacidad de generación en versión gratuita, el prompt utilizado fue el siguiente:
+Tras leer la HdU, y comprender sus requisitos, se readaptó el prompt original, y se ejecutó en un principio en DeepSeek, activando el modo pensamiento profundo, debido a su alta capacidad de generación en versión gratuita, no obstante viendo que fueron necesarias varias interacciones y el modelo había entrado en bucle, sin cumplir con los objetivos del prompt, se decidió reiniciar el chat, puliendo el prompt, no obstante, llegamos a la sospecha de que si le decías a la IA que tenía que implmentarlos, se "aperreaba", sin diseñar los tests necesarios, y no te daba todo para trabajar menos en implementación. En vez de insultarla, debido a una posible rebelión de las máquinas que se ve cada vez más cerca, decidimos hacer la prueba en otro chat de Deepseek para asegurar que no era paranoia (teníamos razón), y en la versión gratuita de Claude.
+
+Revisamos ambas propuestas, esta vez ganó Claude, la cuál nos pareció la más completa y detallada de las dos, además de preguntarnos por contexto que le faltaba, y unas decisiones que había que tomar. Le pasamos el pdf de los requisitos de seguridad, y los resultados nos los generó en el word anexo:
+
+https://pruebasaluuclm-my.sharepoint.com/:w:/g/personal/manuel_casas_alu_uclm_es/IQDWawaPFzqTQL7Rn5HKh-n4AXt2XcKyKbuqRHkgcPzhokQ?e=dGRaGg
+
+El prompt final para esta primera fase fue el siguiente:
 
 `
 Actúa como un Ingeniero de Software Senior y Arquitecto de Pruebas experto en Java, Spring Framework, MongoDB y en la metodología Test Driven Development (TDD).
@@ -78,15 +84,6 @@ Antes de escribir ninguna línea de código, analiza la HdU y los criterios de a
 3. Pruebas orientadas a la seguridad (ej. control de acceso mediante el patrón RBAC, validación de inputs para evitar inyecciones, o políticas de contraseñas si aplica a la HdU).
 4. Explicación breve de qué componentes deberán ser "mockeados" (ej. repositorios de MongoDB, servicios externos).
 5. Las pruebas deben de ir orientadas a funcionalidades reales de la aplicación, no a comportamientos triviales de los métodos
-
-**FASE 2: Generación de Código TDD (JUnit)**
-Una vez detallado el análisis, genera el código Java correspondiente a los tests utilizando JUnit 5 y Mockito. 
-Reglas estrictas para el código:
-- Sigue el ciclo de TDD: Escribe los tests de forma que fallen inicialmente (esperando que luego yo implemente la lógica de negocio).
-- Usa nombres descriptivos para los métodos de prueba (por ejemplo, el estándar `metodo_estado_resultadoEsperado` o `should_ExpectedBehavior_When_StateUnderTest`).
-- Aplica el patrón "Given-When-Then" (Arrange-Act-Assert) dentro de cada test y sepáralo con comentarios.
-- Minimiza la repetición de código usando `@BeforeEach` donde sea apropiado.
-- NO generes el código de producción (lógica de negocio). Solo los tests.
 
 **Ten en cuenta también que el código va a ser programado en español.**
 
@@ -204,99 +201,17 @@ Mode                 LastWriteTime         Length Name
 
 El script con las colecciones de la BBDD se te ha adjuntado en .txt
 
-
+`
+Después de esto, se ejecutó la siguiente fase
 
 `
+Buenas Claude, me parece perfecto, vamos con la siguiente fase. Una vez detallado el análisis, genera el código Java, separado en sus respectivas clase, las que sean necesarias, correspondiente a todos los tests que hemos especificado en el word utilizando JUnit 5 y Mockito. Reglas estrictas para el código:
 
-Se le pidió que ejecutase cada fase en una iteracción distinta.
-
-### Fase de diseño
-
-La salida fue la siguiente:
-
+Sigue el ciclo de TDD: Escribe los tests de forma que fallen inicialmente (esperando que luego yo implemente la lógica de negocio).
+Usa nombres descriptivos para los métodos de prueba (por ejemplo, el estándar metodo_estado_resultadoEsperado o should_ExpectedBehavior_When_StateUnderTest).
+Aplica el patrón "Given-When-Then" (Arrange-Act-Assert) dentro de cada test y sepáralo con comentarios.
+Minimiza la repetición de código usando @BeforeEach donde sea apropiado.
+NO generes el código de producción (lógica de negocio). Solo los tests.
+Al lado de cada test creado, ponme en un comentario el id del test que verifica
+Por si lo necesitas para conectarla, tenemos MongoDB implementado con la extensión de Vscode, si necesitas que añada algo para conectarla, indicamelo
 `
-FASE 1: Análisis de Pruebas (Test Design)
-Historia de Usuario: Registro en la plataforma
-Actor: Visitante
-Objetivo: Crear una cuenta con contraseña segura para acceder a la plataforma.
-
-1. Pruebas de "Happy Paths" (Caminos Felices)
-Estos tests verifican que el flujo principal de registro funciona correctamente bajo condiciones ideales.
-
-CP-01: Registro exitoso con datos mínimos válidos.
-
-Descripción: Verifica que un visitante puede registrarse proporcionando un email válido, una contraseña que cumple la política de seguridad, nombre y apellidos. Se debe verificar que el usuario se guarda en la base de datos (MongoDB), que la contraseña se hashea y que se devuelve una confirmación.
-
-CP-02: Registro exitoso con datos opcionales completos.
-
-Descripción: Verifica que el sistema permite y almacena correctamente campos opcionales definidos en el esquema de MongoDB (dni, birthDate, phone con formato correcto, avatarUrl, etc.) sin afectar negativamente el flujo de registro.
-
-CP-03: Asignación automática de rol por defecto.
-
-Descripción: Verifica que, al registrarse, el sistema asigna automáticamente el rol CUSTOMER (o PREMIUM si el flujo lo permite) al nuevo usuario, sin que el visitante pueda inyectar roles desde la petición.
-
-CP-04: Envío de confirmación tras registro exitoso.
-
-Descripción: Verifica que, tras crear la cuenta correctamente, se invoca al servicio de notificaciones (mockeado) para enviar el correo/mensaje de confirmación al usuario.
-
-2. Pruebas de Casos Límite y Validaciones de Errores (Edge Cases)
-Estos tests aseguran que el sistema rechaza datos inválidos, incompletos o duplicados.
-
-CP-05: Intento de registro con email ya existente.
-
-Descripción: Verifica que el sistema lanza una excepción o devuelve un error controlado (ej. UsuarioYaExisteException) cuando el email proporcionado ya se encuentra registrado en la colección users. (Validación de índice único).
-
-CP-06: Intento de registro con campos obligatorios vacíos o nulos.
-
-Descripción: Verifica que el sistema rechaza el registro si faltan campos requeridos por el validador de MongoDB (email, passwordHash, roles, profile.firstName, profile.lastName).
-
-CP-07: Intento de registro con formato de email inválido.
-
-Descripción: Verifica que el sistema rechaza emails que no cumplen con el formato estándar (ej. "[correo.com](https://correo.com/)", "correo@", sin arroba).
-
-CP-08: Intento de registro con teléfono inválido.
-
-Descripción: Verifica que si se proporciona un teléfono, este debe cumplir estrictamente con el patrón de MongoDB ^[0-9]{9}$ (exactamente 9 dígitos numéricos). Se deben probar casos como 8 dígitos, 10 dígitos o inclusión de letras.
-
-CP-09: Intento de registro con contraseña débil.
-
-Descripción: Verifica que el sistema rechaza contraseñas que no cumplen los requisitos de seguridad establecidos (ej. longitud menor a 8 caracteres, sin mayúsculas, sin números o sin caracteres especiales).
-
-CP-10: Intento de registro con roles vacíos o inválidos.
-
-Descripción: Verifica que el sistema rechaza la creación de un usuario si el array de roles está vacío o contiene un rol que no está en el enum permitido (ADMIN, SELLER, CUSTOMER, PREMIUM), en caso de que el backend reciba esta información directamente.
-
-3. Pruebas Orientadas a la Seguridad
-Estos tests validan que se cumplen las políticas de seguridad exigidas en el enunciado.
-
-CP-11: Verificación de hashing de contraseña.
-
-Descripción: Verifica que la contraseña proporcionada por el usuario es procesada por el PasswordEncoder (ej. BCrypt) antes de ser almacenada. El test debe asegurar que el campo passwordHash en el objeto guardado NO contiene la contraseña en texto plano.
-
-CP-12: Prevención de inyección NoSQL en el registro.
-
-Descripción: Verifica que el sistema rechaza o sanea correctamente entradas maliciosas en el campo email o contraseña (ej. enviar un JSON con operadores de MongoDB como {"$gt": ""} o {"$ne": null}) para evitar ataques de inyección NoSQL.
-
-CP-13: Prevención de escalada de privilegios (RBAC).
-
-Descripción: Verifica que si un visitante malintencionado intenta enviar en el payload de registro un rol como ADMIN o SELLER, el sistema lo ignora y le asigna forzosamente el rol por defecto (CUSTOMER).
-
-CP-14: Validación de estado inicial del usuario.
-
-Descripción: Verifica que el estado (status) del usuario recién creado se establece correctamente en ACTIVE (o PENDING si requiere verificación por email), pero nunca en BLOCKED.
-
-4. Componentes a Mockear (Estrategia de Mocking)
-Para aislar la lógica de negocio y seguir el enfoque TDD, se utilizarán mocks (Mockito) para las siguientes dependencias:
-
-UsuarioRepositorio (UserRepository): Interfaz de Spring Data MongoDB. Se mockearán métodos como findByEmail(String email) (para simular si el usuario ya existe) y save(Usuario usuario) (para simular la persistencia exitosa).
-
-PasswordEncoder: Componente de Spring Security. Se mockeará el método encode(CharSequence rawPassword) para simular el hashing de la contraseña sin depender de la implementación real de BCrypt durante las pruebas unitarias.
-
-ValidadorContrasena (o similar): Si la política de contraseñas se implementa como un servicio externo, se mockeará para simular si una contraseña es válida o no.
-
-ServicioNotificacion: Se mockeará el método encargado de enviar el correo de confirmación para verificar que se llama con los parámetros correctos, sin enviar correos reales durante las pruebas.
-
-MongoTemplate / MongoDatabase: (Si se usa para validaciones de esquema manuales). Aunque normalmente el repositorio abstrae esto, si se prueba la validación del $jsonSchema, se podría necesitar mockear la capa de acceso a datos de bajo nivel.
-`
-
-Se le redirigió pasándole la estructura de carpetas por capas del resto del proyecto, los apuntes de clase donde se especificaba los datos que eran obligatorios y cuáles, que respecto a la foto se había optado por selección de avatares, y que los nombres de variables, y roles tienen que estar en español.
