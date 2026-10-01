@@ -215,3 +215,6 @@ NO generes el código de producción (lógica de negocio). Solo los tests.
 Al lado de cada test creado, ponme en un comentario el id del test que verifica
 Por si lo necesitas para conectarla, tenemos MongoDB implementado con la extensión de Vscode, si necesitas que añada algo para conectarla, indicamelo
 `
+
+
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/3eec0fdf-96ee-48fe-857b-49027272544d" />
