@@ -218,3 +218,5 @@ Por si lo necesitas para conectarla, tenemos MongoDB implementado con la extensi
 
 
 <img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/3eec0fdf-96ee-48fe-857b-49027272544d" />
+
+<img width="1920" height="1020" alt="image" src="https://github.com/user-attachments/assets/c5d88df1-f26c-4dd9-a4c1-f1b323b46833" />
